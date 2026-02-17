@@ -1,0 +1,630 @@
+/* @import "tailwindcss"; */
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --primary-color: #000106;
+  --secondary-color: #fff;
+  --success-color: #198754;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #0dcaf0;
+
+  /* Brand color overrides (replace Bootstrap blue with #b74b4b) */
+  --bs-primary: #b74b4b;
+  --bs-primary-rgb: 183, 75, 75;
+  --bs-link-color: #b74b4b;
+  --bs-link-hover-color: #9f3f3f;
+  --bs-primary-bg-subtle: #f4d6d6;
+  --bs-primary-border-subtle: #e0aaaa;
+}
+
+.light-theme {
+  --primary-color: #edf2fc;
+  --secondary-color: #0f172a;
+}
+
+body {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+nav {
+  background-color: var(--secondary-color);
+}
+
+/* Navbar that follows theme colors */
+.app-navbar {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+/* Brand primary button overrides (replace default blue) */
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #b74b4b;
+  --bs-btn-border-color: #b74b4b;
+  --bs-btn-hover-bg: #9f3f3f;
+  --bs-btn-hover-border-color: #9f3f3f;
+  --bs-btn-focus-shadow-rgb: 183, 75, 75;
+  --bs-btn-active-bg: #8b3737;
+  --bs-btn-active-border-color: #8b3737;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #b74b4b;
+  --bs-btn-border-color: #b74b4b;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #b74b4b;
+  --bs-btn-hover-border-color: #b74b4b;
+  --bs-btn-active-bg: #9f3f3f;
+  --bs-btn-active-border-color: #9f3f3f;
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .navbar-brand span,
+.app-navbar .text-muted,
+.app-navbar .btn {
+  color: var(--primary-color);
+}
+
+/* Dark mode: navbar text colors */
+.light-theme .app-navbar,
+.light-theme .app-navbar .navbar-brand,
+.light-theme .app-navbar .navbar-brand span,
+.light-theme .app-navbar .text-muted,
+.light-theme .app-navbar .btn {
+  color: #e5e7eb;
+}
+
+.sidebar {
+  min-height: calc(100vh - 56px);
+  background: linear-gradient(180deg, #7a3030 0%, #b74b4b 100%);
+  color: #f9fafb;
+  position: fixed;
+  top: 56px;
+  /* push below navbar to avoid overlap */
+  left: 0;
+  width: 260px;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.45);
+  border-right: 1px solid rgba(15, 23, 42, 0.35);
+}
+
+/* Dark theme variants */
+.light-theme .app-navbar {
+  background-color: #020617;
+}
+
+.light-theme .sidebar {
+  background: linear-gradient(180deg, #020617 0%, #020617 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border-right: 1px solid rgba(15, 23, 42, 0.8);
+}
+
+.light-theme .sidebar-link {
+  color: #e5e7eb;
+}
+
+.light-theme .sidebar-link.active {
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+/* Dark mode content: cards and tables */
+.light-theme .main-content {
+  background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+}
+
+.light-theme .card {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+.light-theme .card-body {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: list-group items */
+.light-theme .list-group-item {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.light-theme .badge.bg-secondary-subtle {
+  background-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: card headers and caps */
+.light-theme .card-header,
+.light-theme .card-header.bg-white,
+.light-theme .card-header[class*='table-light'],
+.light-theme .card-header[class*='bg-light'] {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+/* Dark mode: primary & outline buttons */
+.light-theme .btn-primary {
+  --bs-btn-bg: #f97373;
+  --bs-btn-border-color: #f97373;
+  --bs-btn-hover-bg: #fb7185;
+  --bs-btn-hover-border-color: #fb7185;
+  --bs-btn-active-bg: #f43f5e;
+  --bs-btn-active-border-color: #f43f5e;
+  color: #020617;
+}
+
+.light-theme .btn-outline-secondary,
+.light-theme .btn-outline-danger {
+  --bs-btn-color: #e5e7eb;
+  --bs-btn-border-color: #4b5563;
+  --bs-btn-hover-color: #020617;
+  --bs-btn-hover-bg: #e5e7eb;
+  --bs-btn-hover-border-color: #e5e7eb;
+}
+
+.light-theme .card-header {
+  background-color: #020617;
+  border-color: #1f2937;
+}
+
+.light-theme .table {
+  color: #e5e7eb;
+}
+
+.light-theme .table thead {
+  background-color: #020617;
+  color: #9ca3af;
+  border-color: #1f2937;
+}
+
+.light-theme .table tbody tr {
+  border-color: #1f2937;
+}
+
+/* Dark mode: tables */
+.light-theme .table,
+.light-theme .table thead,
+.light-theme .table tbody,
+.light-theme .table tr,
+.light-theme .table th,
+.light-theme .table td {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+/* Dark mode: make soft-colored badges readable */
+.light-theme .badge.bg-success-subtle,
+.light-theme .badge.bg-warning-subtle,
+.light-theme .badge.bg-info-subtle,
+.light-theme .badge.bg-danger-subtle,
+.light-theme .badge.bg-primary-subtle {
+  color: #020617 !important;
+}
+
+/* Dark mode: chart backgrounds (override light fills) */
+.light-theme svg rect[fill="#fff5f5"],
+.light-theme svg rect[fill="#fef2f2"],
+.light-theme svg rect[fill="#eff6ff"] {
+  fill: #020617;
+}
+
+/* Dark mode: table header utility classes */
+.light-theme .table-light,
+.light-theme thead.table-light {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: make most card text light */
+.light-theme .card,
+.light-theme .card p,
+.light-theme .card h1,
+.light-theme .card h2,
+.light-theme .card h3,
+.light-theme .card h4,
+.light-theme .card h5,
+.light-theme .card h6,
+.light-theme .card small,
+.light-theme .card span,
+.light-theme .card .text-dark {
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: main content headings + subtitle */
+.light-theme .main-content h1,
+.light-theme .main-content h2,
+.light-theme .main-content h3,
+.light-theme .main-content h4,
+.light-theme .main-content h5,
+.light-theme .main-content p,
+.light-theme .main-content .lead,
+.light-theme .main-content .text-muted,
+.light-theme .main-content .text-dark {
+  color: #e5e7eb !important;
+}
+
+.sidebar-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  margin: 4px 6px;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: all 0.25s ease;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(15, 23, 42, 0.25);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.sidebar-link.active {
+  background-color: rgba(15, 23, 42, 0.35);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+}
+
+.sidebar-link i {
+  margin-right: 12px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.main-content {
+  margin-left: 260px;
+  padding: 30px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #fce9e9 0, #ffffff 40%, #fef2f2 100%);
+}
+
+.light-theme .main-content {
+  background: radial-gradient(circle at top left, #0f172a 0, #020617 45%, #020617 100%);
+}
+
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.page-header {
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.btn-custom {
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.table-custom {
+  background: var(--secondary-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--primary-color);
+}
+
+.badge-custom {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffb87a 0%, #ff7a5c 25%, #b74b4b 60%, #7a2c4b 100%);
+}
+
+.auth-card {
+  background: var(--secondary-color);
+  border-radius: 20px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+  max-width: 900px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Gradient login panel inspired by provided design */
+.login-panel {
+  max-width: 1100px;
+  background: linear-gradient(135deg, #b74b4b 0%, #e85b5b 35%, #ffb87a 80%);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  position: relative;
+}
+
+/* subtle diagonal overlay lines */
+.login-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 55%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.auth-illustration {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Form styles inside colorful panel */
+.login-panel .form-label,
+.login-panel h2,
+.login-panel h3,
+.login-panel p,
+.login-panel span,
+.login-panel a {
+  color: #fff;
+}
+
+.login-panel .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.login-panel .form-control {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.login-panel .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.login-panel .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.35);
+}
+
+.login-panel .btn-primary {
+  --bs-btn-bg: #ffb347;
+  --bs-btn-border-color: #ffb347;
+  --bs-btn-hover-bg: #ffd18a;
+  --bs-btn-hover-border-color: #ffd18a;
+  color: #b74b4b;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+/* User menu dropdown styling */
+.user-menu {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid #f6d5d5;
+  overflow: hidden;
+}
+
+.user-menu-header {
+  padding: 0.5rem 0.85rem 0.6rem;
+  border-bottom: 1px solid #f5e2e2;
+}
+
+.user-menu-item {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #374151;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.user-menu-item:hover {
+  background-color: #fff1f1;
+  transform: translateY(-1px);
+}
+
+.user-menu-item i {
+  font-size: 1rem;
+}
+
+/* Dark mode: search bars and input elements */
+.light-theme .form-control {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.light-theme .form-control::placeholder {
+  color: #6b7280 !important;
+}
+
+.light-theme .form-control:focus {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #f97373 !important;
+  box-shadow: 0 0 0 0.2rem rgba(249, 115, 115, 0.25) !important;
+}
+
+.light-theme .input-group-text {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.light-theme .input-group-text.bg-white {
+  background-color: #020617 !important;
+}
+
+/* Dark mode: dropdowns and select elements */
+.light-theme .form-select {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.light-theme .form-select:focus {
+  border-color: #f97373 !important;
+  box-shadow: 0 0 0 0.2rem rgba(249, 115, 115, 0.25) !important;
+}
+
+.light-theme .form-select option {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Dark mode: user menu dropdown */
+.light-theme .user-menu {
+  background-color: #020617 !important;
+  border-color: #1f2937 !important;
+}
+
+.light-theme .user-menu-header {
+  border-bottom-color: #1f2937 !important;
+}
+
+.light-theme .user-menu-header span,
+.light-theme .user-menu-header small {
+  color: #e5e7eb !important;
+}
+
+.light-theme .user-menu-item {
+  color: #e5e7eb !important;
+}
+
+.light-theme .user-menu-item:hover {
+  background-color: #1f2937 !important;
+}
+
+/* Dark mode: Bootstrap dropdown-menu */
+.light-theme .dropdown-menu {
+  background-color: #020617 !important;
+  border-color: #1f2937 !important;
+}
+
+.light-theme .dropdown-item {
+  color: #e5e7eb !important;
+}
+
+.light-theme .dropdown-item:hover,
+.light-theme .dropdown-item:focus {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+/* Dark mode: form labels */
+.light-theme .form-label {
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: textarea */
+.light-theme textarea.form-control {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+/* Dark mode: breadcrumbs */
+.light-theme .breadcrumb {
+  background-color: transparent !important;
+}
+
+.light-theme .breadcrumb-item a {
+  color: #f97373 !important;
+}
+
+.light-theme .breadcrumb-item.active {
+  color: #9ca3af !important;
+}
+
+.light-theme .breadcrumb-item+.breadcrumb-item::before {
+  color: #6b7280 !important;
+}
+
+/* Dark mode: bg-primary-subtle card adjustment */
+.light-theme .bg-primary-subtle {
+  background-color: rgba(249, 115, 115, 0.15) !important;
+}
+
+.light-theme .bg-primary-subtle .text-primary {
+  color: #f97373 !important;
+}
+
+.light-theme .bg-primary-subtle ul li {
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: bg-danger-subtle card adjustment */
+.light-theme .bg-danger-subtle {
+  background-color: rgba(220, 53, 69, 0.15) !important;
+}
+
+.light-theme .bg-danger-subtle .text-danger {
+  color: #f87171 !important;
+}
+
+.light-theme .bg-danger-subtle ul li,
+.light-theme .bg-danger-subtle p {
+  color: #e5e7eb !important;
+}
+
+/* Dark mode: bg-info-subtle card adjustment */
+.light-theme .bg-info-subtle {
+  background-color: rgba(13, 202, 240, 0.15) !important;
+}
+
+.light-theme .bg-info-subtle .text-info {
+  color: #67e8f9 !important;
+}
+
+.light-theme .bg-info-subtle ul li,
+.light-theme .bg-info-subtle p {
+  color: #e5e7eb !important;
+}

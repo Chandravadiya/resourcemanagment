@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model bookings {
+  booking_id                        Int        @id @default(autoincrement())
+  resource_id                       Int?
+  user_id                           Int?
+  start_datetime                    DateTime?  @db.DateTime(0)
+  end_datetime                      DateTime?  @db.DateTime(0)
+  status                            String?    @db.VarChar(20)
+  approver_id                       Int?
+  created_at                        DateTime?  @db.DateTime(0)
+  users_bookings_approver_idTousers users?     @relation("bookings_approver_idTousers", fields: [approver_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_booking_approver")
+  resources                         resources? @relation(fields: [resource_id], references: [resource_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_booking_resource")
+  users_bookings_user_idTousers     users?     @relation("bookings_user_idTousers", fields: [user_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_booking_user")
+
+  @@index([approver_id], map: "fk_booking_approver")
+  @@index([resource_id], map: "fk_booking_resource")
+  @@index([user_id], map: "fk_booking_user")
+}
+
+model buildings {
+  building_id     Int         @id @default(autoincrement())
+  building_name   String?     @db.VarChar(100)
+  building_number String?     @db.VarChar(50)
+  total_floors    Int?
+  resources       resources[]
+}
+
+model cupboards {
+  cupboard_id   Int        @id @default(autoincrement())
+  resource_id   Int?
+  cupboard_name String?    @db.VarChar(100)
+  total_shelves Int?
+  resources     resources? @relation(fields: [resource_id], references: [resource_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_cupboard_resource")
+  shelves       shelves[]
+
+  @@index([resource_id], map: "fk_cupboard_resource")
+}
+
+model facilities {
+  facility_id   Int        @id @default(autoincrement())
+  resource_id   Int?
+  facility_name String?    @db.VarChar(100)
+  details       String?    @db.Text
+  resources     resources? @relation(fields: [resource_id], references: [resource_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_facility_resource")
+
+  @@index([resource_id], map: "fk_facility_resource")
+}
+
+model maintenance {
+  maintenance_id   Int        @id @default(autoincrement())
+  resource_id      Int?
+  maintenance_type String?    @db.VarChar(100)
+  scheduled_date   DateTime?  @db.Date
+  status           String?    @db.VarChar(20)
+  notes            String?    @db.Text
+  resources        resources? @relation(fields: [resource_id], references: [resource_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_maintenance_resource")
+
+  @@index([resource_id], map: "fk_maintenance_resource")
+}
+
+model resource_types {
+  resource_type_id Int         @id @default(autoincrement())
+  type_name        String?     @db.VarChar(100)
+  resources        resources[]
+}
+
+model resources {
+  resource_id      Int             @id @default(autoincrement())
+  resource_name    String?         @db.VarChar(100)
+  resource_type_id Int?
+  building_id      Int?
+  floor_number     Int?
+  description      String?         @db.Text
+  bookings         bookings[]
+  cupboards        cupboards[]
+  facilities       facilities[]
+  maintenance      maintenance[]
+  buildings        buildings?      @relation(fields: [building_id], references: [building_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_resource_building")
+  resource_types   resource_types? @relation(fields: [resource_type_id], references: [resource_type_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_resource_type")
+
+  @@index([building_id], map: "fk_resource_building")
+  @@index([resource_type_id], map: "fk_resource_type")
+}
+
+model shelves {
+  shelf_id     Int        @id @default(autoincrement())
+  cupboard_id  Int?
+  shelf_number Int?
+  capacity     Int?
+  description  String?    @db.Text
+  cupboards    cupboards? @relation(fields: [cupboard_id], references: [cupboard_id], onDelete: NoAction, onUpdate: NoAction, map: "fk_shelf_cupboard")
+
+  @@index([cupboard_id], map: "fk_shelf_cupboard")
+}
+
+model users {
+  user_id                              Int        @id @default(autoincrement())
+  name                                 String?    @db.VarChar(100)
+  email                                String?    @db.VarChar(100)
+  role                                 String?    @db.VarChar(20)
+  password                             String?    @db.VarChar(255)
+  created_at                           DateTime?  @db.DateTime(0)
+  bookings_bookings_approver_idTousers bookings[] @relation("bookings_approver_idTousers")
+  bookings_bookings_user_idTousers     bookings[] @relation("bookings_user_idTousers")
+}
